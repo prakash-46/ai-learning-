@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Courses</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+        body { display:flex; height:100vh; background:#f4f7fb; transition:0.3s; }
+        body.dark { background:#121212; color:white; }
+        .sidebar { width:250px; background:#1e2a38; color:white; padding:20px; }
+        body.dark .sidebar { background:#0d1117; }
+        .sidebar ul { list-style:none; }
+        .sidebar ul li { padding:15px; cursor:pointer; border-radius:8px; transition:0.3s; }
+        .sidebar ul li:hover { background:#2f4053; transform:translateX(5px); }
+        .main { flex:1; padding:20px; overflow-y: auto; /* Added overflow to allow scrolling for 15 courses */ }
+        .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+        .topbar button { padding:10px 15px; border:none; border-radius:8px; background:#007bff; color:white; cursor:pointer; }
+        .courses { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+        .course-card { background:white; padding:20px; border-radius:12px; box-shadow:0 5px 15px rgba(0,0,0,0.1); cursor:pointer; transition:0.3s; }
+        body.dark .course-card { background:#1e1e1e; }
+        .course-card:hover { transform:translateY(-8px) scale(1.03); }
+        .progress { height:10px; background:#ddd; border-radius:10px; margin-top:10px; overflow:hidden; }
+        .progress-bar { height:100%; width:0%; background:#28a745; transition:width 1s ease; }
+
+        /* CHATBOT STYLES */
+        #chatButton { position:fixed; bottom:20px; right:20px; background:#007bff; color:white; padding:15px; border-radius:50%; cursor:pointer; z-index:1000; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        #chatBox { position:fixed; bottom:85px; right:20px; width:330px; height:450px; background:white; border-radius:12px; display:none; flex-direction:column; box-shadow:0 10px 30px rgba(0,0,0,0.2); z-index:1000; overflow:hidden; }
+        body.dark #chatBox { background:#1e1e1e; color:white; border: 1px solid #333; }
+        .chat-header { background:#007bff; color:white; padding:15px; display:flex; justify-content:space-between; font-weight:600; }
+        #chatMessages { flex:1; padding:15px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+        .chat-input { display:flex; border-top:1px solid #ddd; padding:5px; }
+        body.dark .chat-input { border-color: #333; }
+        .chat-input input { flex:1; padding:10px; border:none; outline:none; background: transparent; color: inherit; }
+        .chat-input button { background:#007bff; color:white; border:none; padding:10px 15px; border-radius:8px; cursor:pointer; }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <ul>
+        <li onclick="goPage('dashboard.html')">Dashboard</li>
+        <li onclick="goPage('courses.html')">Courses</li>
+        <li onclick="goPage('profile.html')">Profile</li>
+        <li onclick="goPage('settings.html')">Settings</li>
+    </ul>
+</div>
+
+<div class="main">
+    <div class="topbar">
+        <h2 id="title">My Courses</h2>
+        <button onclick="goPage('index.html')">Home</button>
+    </div>
+    
+    <div class="courses">
+        <div class="course-card" onclick="goPage('course1.html')"><h3>HTML & CSS</h3><p>Beginner Course</p><div class="progress"><div class="progress-bar" id="p1"></div></div></div>
+        <div class="course-card" onclick="goPage('courses2.html')"><h3>JavaScript</h3><p>Intermediate Course</p><div class="progress"><div class="progress-bar" id="p2"></div></div></div>
+        <div class="course-card" onclick="goPage('courses3.html')"><h3>Python</h3><p>Advanced Course</p><div class="progress"><div class="progress-bar" id="p3"></div></div></div>
+        <div class="course-card" onclick="goPage('course1.html')"><h3>React.js</h3><p>Frontend Framework</p><div class="progress"><div class="progress-bar" id="p4"></div></div></div>
+        <div class="course-card" onclick="goPage('course1.html')"><h3>Node.js</h3><p>Backend Development</p><div class="progress"><div class="progress-bar" id="p5"></div></div></div>
+        <div class="course-card" onclick="goPage('course1.html')"><h3>SQL Databases</h3><p>Database Management</p><div class="progress"><div class="progress-bar" id="p6"></div></div></div>
+        <div class="course-card" onclick="goPage('course1.html')"><h3>MongoDB</h3><p>NoSQL Database</p><div class="progress"><div class="progress-bar" id="p7"></div></div></div>
+        <div class="course-card" onclick="goPage('course1.html')"><h3>Git & GitHub</h3><p>Version Control</p><div class="progress"><div class="progress-bar" id="p8"></div></div></div>
+        <div class="course-card" onclick="goPage('course1.html')"><h3>UI/UX Design</h3><p>Design Fundamentals</p><div class="progress"><div class="progress-bar" id="p9"></div></div></div>
+        <div class="course-card" onclick="goPage('course1.html')"><h3>Java</h3><p>Object-Oriented Programming</p><div class="progress"><div class="progress-bar" id="p10"></div></div></div>
+        <div class="course-card" onclick="goPage('course1.html')"><h3>C++</h3><p>Systems Programming</p><div class="progress"><div class="progress-bar" id="p11"></div></div></div>
+        <div class="course-card" onclick="goPage('course1.html')"><h3>Data Structures</h3><p>Core Computer Science</p><div class="progress"><div class="progress-bar" id="p12"></div></div></div>
+        <div class="course-card" onclick="goPage('course1.html')"><h3>Machine Learning</h3><p>AI Fundamentals</p><div class="progress"><div class="progress-bar" id="p13"></div></div></div>
+        <div class="course-card" onclick="goPage('course1.html')"><h3>Cyber Security</h3><p>Network Protection</p><div class="progress"><div class="progress-bar" id="p14"></div></div></div>
+        <div class="course-card" onclick="goPage('course1.html')"><h3>Cloud Computing</h3><p>AWS & Azure Basics</p><div class="progress"><div class="progress-bar" id="p15"></div></div></div>
+    </div>
+</div>
+
+<div id="chatButton" onclick="toggleChat()">💬</div>
+<div id="chatBox">
+    <div class="chat-header">Learning Path Assistant <span onclick="toggleChat()" style="cursor:pointer">✖</span></div>
+    <div id="chatMessages"></div>
+    <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Type hi or /help...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+    function goPage(page){ window.location.href = page; }
+
+    function toggleChat(){
+        const chat = document.getElementById("chatBox");
+        chat.style.display = chat.style.display === "flex" ? "none" : "flex";
+    }
+
+    function addMessage(text, sender){
+        const div = document.createElement("div");
+        div.style.padding = "10px";
+        div.style.borderRadius = "10px";
+        div.style.maxWidth = "85%";
+        div.style.fontSize = "14px";
+        div.style.whiteSpace = "pre-wrap"; 
+
+        if(sender === "user"){
+            div.style.background = "#007bff";
+            div.style.color = "white";
+            div.style.alignSelf = "flex-end";
+            div.innerText = text;
+        } else {
+            div.style.background = "#f1f1f1";
+            div.style.color = "#333";
+            div.style.alignSelf = "flex-start";
+            div.style.borderLeft = "4px solid #007bff";
+            div.innerText = text;
+        }
+
+        document.getElementById("chatMessages").appendChild(div);
+        document.getElementById("chatMessages").scrollTop = document.getElementById("chatMessages").scrollHeight;
+    }
+
+   async function sendMessage(){
+    const input = document.getElementById("userInput");
+    const msg = input.value.trim();
+
+    if(!msg) return;
+
+    // Show user message
+    addMessage(msg, "user");
+    input.value = "";
+
+    const normalizedMsg = msg.toLowerCase();
+
+    // ===============================
+    // LOCAL (OFFLINE) RESPONSES
+    // ===============================
+    const localCommands = {
+        "hi": "Hello Learner! 👋 How can I help you?",
+        "hello": "Hi there! Ready to learn? 😊",
+
+        "/help": "Commands:\n1. hi\n2. /courses\n3. /progress\n4. /settings\n5. /tips\n6. /contact",
+
+        "/courses": "Available Courses:\n📚 HTML & CSS\n📜 JavaScript\n🐍 Python\n⚛️ React\n🟢 Node.js",
+
+        "/progress": "Your learning progress is shown on the dashboard 📊",
+
+        "/settings": "You can change theme and language in Settings ⚙️",
+
+        "/tips": "💡 Tip: Practice daily and build small projects!",
+
+        "/contact": "Contact us at support@learning.com 📧"
+    };
+
+    // If command found locally → respond instantly
+    if(localCommands[normalizedMsg]){
+        setTimeout(() => {
+            addMessage(localCommands[normalizedMsg], "bot");
+        }, 300);
+        return;
+    }
+
+    // ===============================
+    // BACKEND API CALL
+    // ===============================
+    try {
+        const response = await fetch("http://localhost:5000/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ message: msg })
+        });
+
+        const data = await response.json();
+
+        addMessage(data.reply, "bot");
+
+    } catch (error) {
+        console.error(error);
+
+        // Fallback if backend not working
+        addMessage("⚠️ Server not connected. Try basic commands like /help", "bot");
+    }
+}
+       
+
+    window.onload = () => {
+        if(localStorage.getItem("theme") === "dark") document.body.classList.add("dark");
+        
+        // Progress values for all 15 courses
+        for(let i = 1; i <= 15; i++) {
+            let progressBar = document.getElementById("p" + i);
+            if(progressBar) {
+                progressBar.style.width = "0%";
+            }
+        }
+    };
+</script>
+</body>
+</html>

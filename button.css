@@ -1,0 +1,62 @@
+/* Buttons Animation */
+.topbar button {
+    padding:10px 15px;
+    margin-left:10px;
+    border:none;
+    border-radius:8px;
+    background:#007bff;
+    color:white;
+    cursor:pointer;
+    transition: all 0.3s ease;
+}
+
+.topbar button:hover {
+    background:#0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+.topbar button:active {
+    transform: scale(0.95);
+}
+
+/* Sidebar Animation */
+.sidebar ul li {
+    padding:15px;
+    cursor:pointer;
+    border-radius:8px;
+    transition: all 0.3s ease;
+}
+
+.sidebar ul li:hover {
+    background:#2f4053;
+    transform: translateX(5px);
+}
+
+/* Cards Animation */
+.card {
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    cursor:pointer;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Page Fade Animation */
+body {
+    animation: fadeIn 0.6s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.active-link{
+    background:#007bff !important;
+}

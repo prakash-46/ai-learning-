@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+    display:flex;
+    height:100vh;
+    background:#f4f7fb;
+    transition:0.3s;
+}
+
+/* DARK MODE */
+body.dark{
+    background:#121212;
+    color:white;
+}
+
+/* Sidebar */
+.sidebar{
+    width:250px;
+    background:#1e2a38;
+    color:white;
+    padding:20px;
+}
+
+body.dark .sidebar{
+    background:#0d1117;
+}
+
+.sidebar ul{list-style:none;}
+
+.sidebar ul li{
+    padding:15px;
+    cursor:pointer;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.sidebar ul li:hover{
+    background:#2f4053;
+    transform:translateX(5px);
+}
+
+/* Main */
+.main{
+    flex:1;
+    padding:20px;
+}
+
+/* Topbar */
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.topbar button{
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    background:#007bff;
+    color:white;
+    cursor:pointer;
+}
+
+/* Profile Card */
+.profile-card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+body.dark .profile-card{
+    background:#1e1e1e;
+}
+
+/* Profile Header */
+.profile-header{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.profile-header img{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:10px;
+    border:3px solid #007bff;
+}
+
+/* Upload Button */
+.upload-btn{
+    margin-top:10px;
+}
+
+/* Input Fields */
+.input-group{
+    margin-bottom:15px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:5px;
+}
+
+.input-group input,
+.input-group textarea{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+/* Buttons */
+.actions{
+    margin-top:20px;
+}
+
+.actions button{
+    margin-right:10px;
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    background:#28a745;
+    color:white;
+    cursor:pointer;
+}
+
+.actions button:hover{
+    background:#1e7e34;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <ul>
+        <li onclick="goPage('dashboard.html')">Dashboard</li>
+        <li onclick="goPage('courses.html')">Courses</li>
+        <li onclick="goPage('profile.html')">Profile</li>
+        <li onclick="goPage('settings.html')">Settings</li>
+    </ul>
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+        <h2 id="title">Student Profile</h2>
+        <button onclick="goPage('index.html')">Home</button>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+            <img id="profileImage" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+            <h3 id="displayName">Your Name</h3>
+
+            <input type="file" id="imageUpload" class="upload-btn" accept="image/*">
+        </div>
+
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="name">
+        </div>
+
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" id="username">
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="email">
+        </div>
+
+        <div class="input-group">
+            <label>Phone</label>
+            <input type="text" id="phone">
+        </div>
+
+        <div class="input-group">
+            <label>Course / Degree</label>
+            <input type="text" id="course">
+        </div>
+
+        <div class="input-group">
+            <label>Bio</label>
+            <textarea id="bio"></textarea>
+        </div>
+
+        <div class="actions">
+            <button onclick="saveProfile()">Save Changes</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function goPage(page){
+    document.body.style.opacity="0";
+    setTimeout(()=>{window.location.href=page;},300);
+}
+
+/* IMAGE UPLOAD */
+document.getElementById("imageUpload").addEventListener("change", function(){
+    const file = this.files[0];
+    if(file){
+        const reader = new FileReader();
+        reader.onload = function(){
+            localStorage.setItem("profileImage", reader.result);
+            document.getElementById("profileImage").src = reader.result;
+        }
+        reader.readAsDataURL(file);
+    }
+});
+
+/* SAVE PROFILE */
+function saveProfile(){
+    localStorage.setItem("name", name.value);
+    localStorage.setItem("username", username.value);
+    localStorage.setItem("email", email.value);
+    localStorage.setItem("phone", phone.value);
+    localStorage.setItem("course", course.value);
+    localStorage.setItem("bio", bio.value);
+
+    displayName.innerText = name.value;
+
+    alert("Profile Saved Successfully ✅");
+}
+
+/* LOAD SETTINGS */
+window.onload = function(){
+
+    // Load profile data
+    name.value = localStorage.getItem("name") || "";
+    username.value = localStorage.getItem("username") || "";
+    email.value = localStorage.getItem("email") || "";
+    phone.value = localStorage.getItem("phone") || "";
+    course.value = localStorage.getItem("course") || "";
+    bio.value = localStorage.getItem("bio") || "";
+
+    displayName.innerText = name.value || "Your Name";
+
+    // Load image
+    const savedImage = localStorage.getItem("profileImage");
+    if(savedImage){
+        document.getElementById("profileImage").src = savedImage;
+    }
+
+    // Theme
+    if(localStorage.getItem("theme")==="dark"){
+        document.body.classList.add("dark");
+    }
+
+    // Language
+    const lang = localStorage.getItem("language") || "English";
+
+    if(lang === "Tamil"){
+        document.getElementById("title").innerText = "சுயவிவரம்";
+    } 
+    else if(lang === "Hindi"){
+        document.getElementById("title").innerText = "प्रोफ़ाइल";
+    }
+}
+</script>
+
+</body>
+</html>

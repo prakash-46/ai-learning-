@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ai Learning Recommendation Path</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+    display:flex;
+    height:100vh;
+    background:#f4f7fb;
+    transition:0.3s;
+}
+
+/* DARK MODE */
+body.dark{
+    background:#121212;
+    color:white;
+}
+
+/* Sidebar */
+.sidebar{
+    width:250px;
+    background:#1e2a38;
+    color:white;
+    padding:20px;
+}
+
+body.dark .sidebar{
+    background:#0d1117;
+}
+
+.sidebar h2{margin-bottom:30px;}
+.sidebar ul{list-style:none;}
+
+.sidebar ul li{
+    padding:15px;
+    cursor:pointer;
+    border-radius:8px;
+}
+
+.sidebar ul li:hover{
+    background:#2f4053;
+}
+
+/* Main */
+.main{flex:1;padding:20px;}
+
+/* Topbar */
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.search-box{
+    padding:10px;
+    width:250px;
+    border-radius:20px;
+    border:1px solid #ccc;
+}
+
+.topbar button{
+    padding:10px 15px;
+    margin-left:10px;
+    border:none;
+    border-radius:8px;
+    background:#007bff;
+    color:white;
+    cursor:pointer;
+}
+
+/* Cards */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    cursor:pointer;
+    transition:0.3s;
+}
+
+body.dark .card{
+    background:#1e1e1e;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2 id="title">SK Learning Path</h2>
+    <ul>
+        <li onclick="goPage('dashboard.html')">Dashboard</li>
+        <li onclick="goPage('courses.html')">Courses</li>
+        <li onclick="goPage('profile.html')">Profile</li>
+        <li onclick="goPage('settings.html')">Settings</li>
+    </ul>
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+        <input type="text" placeholder="Search courses..." class="search-box">
+        <div>
+            <button onclick="goPage('signin.html')">Sign In</button>
+            <button onclick="goPage('signup.html')">Sign Up</button>
+        </div>
+    </div>
+
+    <div class="cards">
+
+        <div class="card" onclick="goPage('progress.html')">
+            <h3>Progress</h3>
+            <p>Start to Complete</p>
+        </div>
+
+        <div class="card" onclick="goPage('recommended.html')">
+            <h3>Recommended Course</h3>
+            <p>AI Machine Learning Basics</p>
+        </div>
+
+        <div class="card" onclick="goPage('courses.html')">
+            <h3>Courses</h3>
+            <p>3 Active Courses</p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function goPage(page){
+    window.location.href = page;
+}
+
+/* LOAD SETTINGS (FIXED) */
+window.onload = function(){
+
+    // 🌙 THEME
+    if(localStorage.getItem("theme")==="dark"){
+        document.body.classList.add("dark");
+    }
+
+    // 🌐 LANGUAGE
+    const lang = localStorage.getItem("language") || "English";
+
+    if(lang === "Tamil"){
+        document.getElementById("title").innerText = "கற்றல் பாதை";
+    }
+    else if(lang === "Hindi"){
+        document.getElementById("title").innerText = "लर्निंग पथ";
+    }
+    else{
+        document.getElementById("title").innerText = "Learning Path";
+    }
+}
+</script>
+
+</body>
+</html>

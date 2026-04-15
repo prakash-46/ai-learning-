@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#007bff,#00c6ff);
+}
+
+/* Container */
+.container{
+    width:400px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    animation:fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;}
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+/* Inputs */
+.input-group{
+    margin-bottom:15px;
+}
+
+.input-group label{
+    font-size:14px;
+}
+
+.input-group input{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    margin-top:5px;
+}
+
+/* Button */
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#007bff;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+/* OTP Box */
+.otp-box{
+    display:none;
+    margin-top:15px;
+}
+
+.success{
+    color:green;
+    text-align:center;
+    margin-top:10px;
+}
+
+.error{
+    color:red;
+    font-size:13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Create Account</h2>
+
+<div class="input-group">
+<label>Full Name</label>
+<input type="text" id="name">
+</div>
+
+<div class="input-group">
+<label>Email</label>
+<input type="email" id="email">
+</div>
+
+<div class="input-group">
+<label>Phone Number</label>
+<input type="text" id="phone">
+</div>
+
+<div class="input-group">
+<label>Password</label>
+<input type="password" id="password">
+</div>
+
+<div class="input-group">
+<label>Confirm Password</label>
+<input type="password" id="confirmPassword">
+</div>
+
+<button onclick="sendOTP()">Sign Up</button>
+
+<div class="otp-box" id="otpBox">
+    <label>Enter OTP</label>
+    <input type="text" id="otpInput">
+    <button onclick="verifyOTP()">Verify OTP</button>
+</div>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+let generatedOTP = "";
+
+/* VALIDATION + OTP SEND */
+function sendOTP(){
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let pass = document.getElementById("password").value;
+    let confirm = document.getElementById("confirmPassword").value;
+
+    let msg = document.getElementById("message");
+
+    // Validation
+    if(name === "" || email === "" || phone === "" || pass === "" || confirm === ""){
+        msg.innerHTML = "<span class='error'>All fields are required</span>";
+        return;
+    }
+
+    if(!email.includes("@")){
+        msg.innerHTML = "<span class='error'>Invalid email</span>";
+        return;
+    }
+
+    if(phone.length !== 10){
+        msg.innerHTML = "<span class='error'>Phone must be 10 digits</span>";
+        return;
+    }
+
+    if(pass !== confirm){
+        msg.innerHTML = "<span class='error'>Passwords do not match</span>";
+        return;
+    }
+
+    // Generate OTP
+    generatedOTP = Math.floor(100000 + Math.random() * 900000);
+    alert("Your OTP is: " + generatedOTP); // demo only
+
+    document.getElementById("otpBox").style.display = "block";
+    msg.innerHTML = "<span class='success'>OTP sent successfully</span>";
+}
+
+/* VERIFY OTP */
+function verifyOTP(){
+
+    let enteredOTP = document.getElementById("otpInput").value;
+
+    if(enteredOTP == generatedOTP){
+
+        // Get values again
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        let phone = document.getElementById("phone").value;
+        let password = document.getElementById("password").value;
+
+        // Save ALL data
+        localStorage.setItem("userName", name);
+        localStorage.setItem("userEmail", email);
+        localStorage.setItem("userPhone", phone);
+        localStorage.setItem("userPassword", password);
+
+        document.getElementById("message").innerHTML = 
+        "<span class='success'>Account Created Successfully!</span>";
+
+        setTimeout(()=>{
+            window.location.href="signin.html"; // 🔥 go to login page
+        },1500);
+
+    } else {
+        document.getElementById("message").innerHTML = 
+        "<span class='error'>Invalid OTP</span>";
+    }
+}
+</script>
+
+</body>
+</html>
